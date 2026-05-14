@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: simple-mlops-job
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: mlops-pipeline
+          image: python:3.11
+          command: ["python", "-c"]
+          args:
+            - |
+              print("Step 1: load-data")
+              data = [1, 2, 3, 4, 5]
+              print("Loaded data:", data)
+
+              print("Step 2: train-model")
+              model_value = sum(data) / len(data)
+              print("Model trained. Average value:", model_value)
+
+              print("Step 3: make-prediction")
+              prediction = "high" if model_value >= 3 else "low"
+              print("Prediction result:", prediction)
+
+              print("MLOps pipeline finished successfully")
+  backoffLimit: 1
